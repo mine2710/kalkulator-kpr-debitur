@@ -25,14 +25,18 @@ Semua tab mendukung mode gelap, tampilan ponsel (navigasi bawah), dan menyimpan 
 ## 📁 Struktur File
 
 ```
-├── index.html          # Tampilan (tab produk KPR / KKB)
-├── script.js           # Logika KPR, navigasi produk, grafik & pemuat data
-├── dinamis.js          # KPR Dinamis (sedang disembunyikan)
-├── config.js           # Konfigurasi sumber data KPR
+├── index.html              # Tampilan (tab produk KPR / KKB)
+├── kpr/
+│   └── js/
+│       ├── config.js       # Konfigurasi sumber data KPR
+│       ├── script.js       # Logika KPR, navigasi produk, grafik & pemuat data
+│       └── dinamis.js      # KPR Dinamis (sedang disembunyikan)
 ├── kkb/
-│   ├── kkb.css         # Gaya komponen KKB
-│   └── js/             # Logika KKB (kalkulator, data kendaraan, suku bunga)
-└── google-apps-script/ # Backend opsional (Google Apps Script)
+│   ├── kkb.css             # Gaya komponen KKB
+│   └── js/                 # Logika KKB (kalkulator, data kendaraan, suku bunga)
+├── google-apps-script/     # Backend opsional (Google Apps Script)
+├── tools/                  # Alat bantu sandikan URL & token API
+└── docs/handoff.md         # Dokumentasi teknis lengkap
 ```
 
 ## ▶️ Menjalankan Secara Lokal

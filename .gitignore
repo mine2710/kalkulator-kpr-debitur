@@ -10,10 +10,9 @@ Secrets.gs
 Secrets.js
 
 # Data (program suku bunga, tiering, Excel acuan) - sumbernya Google Spreadsheet, jangan dipush
-programs.csv
-tiering.csv
-Tambahan/
+kpr/database/
+kpr/referensi/
 *.xlsx
 
-# Data cadangan KKB (sumber utama = Google Spreadsheet), sama seperti programs.csv / tiering.csv
+# Data cadangan KKB (sumber utama = Google Spreadsheet), sama seperti kpr/database/
 kkb/database/

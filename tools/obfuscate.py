@@ -2,10 +2,10 @@
 Tool Bantu Obfuscate URL & Token untuk config.js (Python)
 
 Penggunaan:
-  python obfuscate.py <URL_WEB_APP> <TOKEN>
+  python tools/obfuscate.py <URL_WEB_APP> <TOKEN>
 
 Contoh:
-  python obfuscate.py https://script.google.com/macros/s/.../exec TOKEN_ANDA
+  python tools/obfuscate.py https://script.google.com/macros/s/.../exec TOKEN_ANDA
 """
 
 import sys
@@ -18,8 +18,8 @@ def encrypt(s: str, k: int = KEY) -> str:
     return base64.b64encode(raw.encode('latin1')).decode('ascii')
 
 if len(sys.argv) < 3:
-    print("Penggunaan: python obfuscate.py <URL_WEB_APP> <TOKEN>")
-    print("Contoh: python obfuscate.py https://script.google.com/macros/s/.../exec TOKEN_ANDA")
+    print("Penggunaan: python tools/obfuscate.py <URL_WEB_APP> <TOKEN>")
+    print("Contoh: python tools/obfuscate.py https://script.google.com/macros/s/.../exec TOKEN_ANDA")
     sys.exit(1)
 
 url = sys.argv[1]

@@ -1,8 +1,8 @@
 // ═══════════════════════════════════════════
 //  KPR Dinamis — angsuran dengan dana pengurang suku bunga
 //  Logika diturunkan dari:
-//   • Tambahan/Kalkulator_Angsuran_Dinamis V2.xlsx  → metode "Angsuran Tetap"
-//   • Tambahan/Simulasi_Angsuran_KPR DInamis.xlsx   → metode "Angsuran Menyesuaikan"
+//   • kpr/referensi/Kalkulator_Angsuran_Dinamis V2.xlsx  → metode "Angsuran Tetap"
+//   • kpr/referensi/Simulasi_Angsuran_KPR DInamis.xlsx   → metode "Angsuran Menyesuaikan"
 //  Butuh helper dari script.js (fmtMoney, parseNum, standardPayment, dll).
 // ═══════════════════════════════════════════
 

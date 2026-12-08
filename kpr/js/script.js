@@ -292,7 +292,7 @@ async function loadPrograms() {
   // 2. Fallback cadangan ke file programs.csv lokal jika belum dimuat dari API
   if (!loadedFromApi) {
     try {
-      const r = await fetch('programs.csv', { cache: 'no-cache' });
+      const r = await fetch('kpr/database/programs.csv', { cache: 'no-cache' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       PROGRAMS = parseProgramsCsv(await r.text());
       console.log('Database program KPR dimuat dari cadangan lokal (programs.csv).');
@@ -306,7 +306,7 @@ async function loadPrograms() {
   // 3. Fallback cadangan ke file tiering.csv lokal jika belum dimuat dari API
   if (!tieringLoadedFromApi) {
     try {
-      const rTier = await fetch('tiering.csv', { cache: 'no-cache' });
+      const rTier = await fetch('kpr/database/tiering.csv', { cache: 'no-cache' });
       if (rTier.ok && typeof parseTieringCsv === 'function') {
         const text = await rTier.text();
         const parsedTiers = parseTieringCsv(text);
@@ -924,8 +924,9 @@ function readFixInputs() {
   const fixRaw = Math.max(0, Math.round(Number(document.getElementById('fixLeft').value) || 0));
   const fixMonths = Math.min(total, fixRaw);
   const toRawEl = document.getElementById('fixTakeoverMonth');
-  const toRaw = toRawEl ? Math.max(1, Math.round(Number(toRawEl.value) || 1)) : 1;
-  const toMonth = Math.min(Math.max(1, toRaw), total - 1);
+  // Bulan 0 = belum ada angsuran berjalan (Sisa OS = plafon awal)
+  const toRaw = toRawEl ? Math.max(0, Math.round(Number(toRawEl.value) || 0)) : 0;
+  const toMonth = Math.min(toRaw, total - 1);
   return {
     plafonAwal,
     total,
@@ -957,7 +958,7 @@ function buildFixSchedule() {
   }
 
   const fullSim = simulateFull(f.plafonAwal, fullSteps);
-  const toRow = fullSim.rows[f.toMonth - 1];
+  const toRow = f.toMonth > 0 ? fullSim.rows[f.toMonth - 1] : null;
   const sisaOS = toRow ? Math.max(0, Math.round(toRow.endBalance)) : f.plafonAwal;
   const remRows = fullSim.rows.slice(f.toMonth);
   const sisaTenor = remRows.length;
@@ -1015,15 +1016,16 @@ function renderFixOutputs(fx) {
 
   let amortHtml = '';
   if (state.fixAmortOpen) {
-    const allRows = fx.fullSim.rows;
+    // Baris bulan 0 = saldo awal (plafon awal), sebelum angsuran pertama
+    const allRows = [{ month: 0, payment: null, interest: null, endBalance: f.plafonAwal }].concat(fx.fullSim.rows);
     let displayRows = allRows;
     let slicedNote = '';
     if (!state.fixAmortAll && allRows.length > 36) {
-      const startIdx = Math.max(0, f.toMonth - 6);
+      const startIdx = Math.max(0, f.toMonth - 5);
       const endIdx = Math.min(allRows.length, startIdx + 18);
       displayRows = allRows.slice(startIdx, endIdx);
       slicedNote = `<div class="p-2 text-center border-t border-slate-100 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800">
-        <button type="button" onclick="showAllFixAmort()" class="text-[11px] font-semibold text-brand dark:text-blue-300 hover:underline">Tampilkan seluruh ${allRows.length} bulan amortisasi</button>
+        <button type="button" onclick="showAllFixAmort()" class="text-[11px] font-semibold text-brand dark:text-blue-300 hover:underline">Tampilkan seluruh ${fx.fullSim.rows.length} bulan amortisasi</button>
       </div>`;
     }
     const trs = displayRows.map(r => {
@@ -1033,8 +1035,8 @@ function renderFixOutputs(fx) {
         : 'hover:bg-sky-50/60 dark:hover:bg-slate-700/50';
       return `<tr class="${trCls}">
         <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap">${r.month}${isTO ? ' ★' : ''}</td>
-        <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap">${fmtMoney(Math.round(r.payment))}</td>
-        <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap">${fmtMoney(Math.round(r.interest))}</td>
+        <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap">${r.payment == null ? '—' : fmtMoney(Math.round(r.payment))}</td>
+        <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap">${r.interest == null ? '—' : fmtMoney(Math.round(r.interest))}</td>
         <td class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-700 whitespace-nowrap font-semibold">${fmtMoney(Math.round(r.endBalance))}</td>
       </tr>`;
     }).join('');
@@ -1042,7 +1044,7 @@ function renderFixOutputs(fx) {
       <div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-800">
         <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-700/60 text-[10px] text-slate-500 dark:text-slate-300 flex items-center justify-between">
           <span>★ Bulan ke-${f.toMonth} = Bulan Take Over (Sisa OS)</span>
-          <span>Total ${allRows.length} bln</span>
+          <span>Total ${fx.fullSim.rows.length} bln</span>
         </div>
         <div class="max-h-56 overflow-auto">
           <table class="num w-full text-left text-[11px] text-slate-600 dark:text-slate-300">

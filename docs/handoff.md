@@ -26,7 +26,7 @@
 Aplikasi Kalkulator Kredit (KPR & KKB) dirancang sebagai **Single Page Application (SPA)** yang responsif, modern, dan ringan tanpa dependensi framework berat (*Zero-Build Stack*), dibangun dengan:
 * **UI & Styling:** HTML5 murni, TailwindCSS (via CDN), Google Fonts (Inter).
 * **Data Visualization:** Chart.js 4.4 + Chart.js Annotation Plugin (garis titik impas / BEP).
-* **Core Logic:** Vanilla JavaScript ES6+ modular (`script.js`, `dinamis.js`, `config.js`).
+* **Core Logic:** Vanilla JavaScript ES6+ modular (`kpr/js/script.js`, `kpr/js/dinamis.js`, `kpr/js/config.js`).
 * **Cloud Database Backend:** Google Apps Script Web App yang terhubung langsung ke **Google Spreadsheet**.
 
 ```mermaid
@@ -352,7 +352,7 @@ flowchart LR
 Aplikasi ini aman dijalankan di lingkungan publik/debitur tanpa mengekspos URL backend Google Apps Script dan Token API secara terang-terangan di kode sumber.
 
 ### 6.1 Obfuskasi Kunci API (`config.js`)
-* URL Deployment Google Apps Script dan Token Akses dienkripsi menggunakan teknik **XOR Obfuscation** + **Base64 Encoding** melalui script `obfuscate.py` atau `obfuscate.js`.
+* URL Deployment Google Apps Script dan Token Akses dienkripsi menggunakan teknik **XOR Obfuscation** + **Base64 Encoding** melalui script `tools/obfuscate.py` atau `tools/obfuscate.js`.
 * Di runtime browser, file `config.js` mendekripsi string tersebut hanya di memori JavaScript saat hendak melakukan permintaan HTTP POST.
 
 ### 6.2 Sistem Fallback Bertingkat (*Graceful Degradation*)
@@ -407,10 +407,10 @@ Jika file [`google-apps-script/Code.gs`](google-apps-script/Code.gs) mengalami p
 
 ### 8. Referensi File Penting dalam Repositori
 * [`index.html`](index.html) — Antarmuka pengguna (UI), modal dialog info, struktur 4 tab simulasi KPR.
-* [`script.js`](script.js) — Logika utama kalkulator (KPR Baru, Take Over Float, Take Over Fix, data loader, validasi RPC, Chart.js render).
-* [`dinamis.js`](dinamis.js) — Mesin simulasi khusus KPR Dinamis (metode anuitas menyesuaikan, amortisasi dipercepat tetap, pemetaan tiering CSL).
+* [`kpr/js/script.js`](../kpr/js/script.js) — Logika utama kalkulator (KPR Baru, Take Over Float, Take Over Fix, data loader, validasi RPC, Chart.js render).
+* [`kpr/js/dinamis.js`](../kpr/js/dinamis.js) — Mesin simulasi khusus KPR Dinamis (metode anuitas menyesuaikan, amortisasi dipercepat tetap, pemetaan tiering CSL).
 * [`google-apps-script/Code.gs`](google-apps-script/Code.gs) — Backend API serverless Google Apps Script penyedia data `programs` dan `tiering`.
-* [`config.js`](config.js) — Konfigurasi kredensial dan URL API terenkripsi.
-* `programs.csv` — Cadangan lokal program suku bunga. **Tidak disimpan di GitHub** (lihat `.gitignore`).
-* `tiering.csv` — Cadangan lokal tabel tiering. **Tidak disimpan di GitHub**.
-* `Tambahan/` — Berkas Excel acuan perhitungan KPR Dinamis. **Hanya ada di laptop, tidak disimpan di GitHub**.
+* [`kpr/js/config.js`](../kpr/js/config.js) — Konfigurasi kredensial dan URL API terenkripsi.
+* `kpr/database/programs.csv` — Cadangan lokal program suku bunga. **Tidak disimpan di GitHub** (lihat `.gitignore`).
+* `kpr/database/tiering.csv` — Cadangan lokal tabel tiering. **Tidak disimpan di GitHub**.
+* `kpr/referensi/` — Berkas Excel acuan perhitungan KPR Dinamis. **Hanya ada di laptop, tidak disimpan di GitHub**.

@@ -2,10 +2,10 @@
  * Tool Bantu Obfuscate URL & Token untuk config.js
  * 
  * Penggunaan via Node.js:
- *   node obfuscate.js <URL_WEB_APP> <TOKEN>
+ *   node tools/obfuscate.js <URL_WEB_APP> <TOKEN>
  * 
  * Contoh:
- *   node obfuscate.js https://script.google.com/macros/s/AKfy.../exec TOKEN_ANDA
+ *   node tools/obfuscate.js https://script.google.com/macros/s/AKfy.../exec TOKEN_ANDA
  */
 
 const KEY = 0x5a;
@@ -22,8 +22,8 @@ const url = process.argv[2];
 const token = process.argv[3];
 
 if (!url || !token) {
-  console.log('Penggunaan: node obfuscate.js <URL_WEB_APP> <TOKEN>');
-  console.log('Contoh: node obfuscate.js https://script.google.com/macros/s/.../exec TOKEN_ANDA');
+  console.log('Penggunaan: node tools/obfuscate.js <URL_WEB_APP> <TOKEN>');
+  console.log('Contoh: node tools/obfuscate.js https://script.google.com/macros/s/.../exec TOKEN_ANDA');
   process.exit(1);
 }
 
