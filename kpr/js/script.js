@@ -546,7 +546,7 @@ function recalcAll() {
 // ─── Take Over controls ───
 // ─── Halaman & mode simulasi ───
 // Tab yang disembunyikan sementara (kode tetap ada). Hapus dari daftar ini untuk menampilkan lagi.
-const HIDDEN_MODES = [];
+const HIDDEN_MODES = ['kpr-dinamis'];
 const PRODUCT_MODES = {
   kpr: ['kpr-baru', 'to-float', 'to-fix', 'kpr-dinamis'].filter(k => !HIDDEN_MODES.includes(k)),
   kkb: ['kkb-regular', 'kkb-lnp', 'kkb-karyawan'],
